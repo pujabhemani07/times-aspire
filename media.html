@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Times Aspire — Media Chambers & Broadcast Conclave</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons for Media and System Symbols -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Standard Stylesheets -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Custom Quantum Vector Cursor with Dynamic HUD Data -->
+  <div class="custom-cursor" id="customCursor">
+    <!-- Spinning Gold Dotted Outer Target Ring -->
+    <div class="cursor-outer-ring"></div>
+  </div>
+  <div class="custom-cursor-dot" id="customCursorDot">
+    <!-- Dynamic HUD Coordinates Readout -->
+    <div class="cursor-hud" id="cursorHud">HUD: 0, 0</div>
+  </div>
+  <!-- Interactive 3D Canvas Starfield & Spark Trail Backdrop -->
+  <canvas id="starfieldCanvas"></canvas>
+  <!-- Ambient Glowing Orbs Background -->
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+  <!-- Main Grid Layout Container -->
+  <div class="layout-container">
+    
+    <!-- Header/Navigation -->
+    <header class="main-header">
+      <div class="logo-container">
+        <a href="index.html" class="logo-link cursor-magnet">
+          <span class="logo-prefix">TIMES</span><span class="logo-suffix">ASPIRE</span>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" class="nav-link cursor-magnet">Home</a></li>
+          <li><a href="media.html" class="nav-link cursor-magnet active">Media Chambers</a></li>
+          <li><a href="#broadcast" class="nav-link cursor-magnet">Broadcast</a></li>
+          <li><a href="#archives" class="nav-link cursor-magnet">Archives</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-outline cursor-magnet" style="margin-right: 1rem;">
+          <i class="fa-solid fa-home text-cyan"></i>
+          <span>Home Matrix</span>
+        </a>
+        <a href="index.html#register" class="btn btn-primary btn-glow cursor-magnet" id="navRegisterBtn">
+          <span>Attend Summit</span>
+        </a>
+      </div>
+    </header>
+    <!-- Page Title Header -->
+    <section class="media-hero-section">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <div class="badge-container">
+          <span class="pulse-ring"></span>
+          <span class="hero-badge"><i class="fa-solid fa-tower-broadcast text-cyan animate-pulse"></i> LIVE TRANSMISSION SUITE</span>
+        </div>
+        <h1 class="hero-title" style="font-size: clamp(2rem, 5vw, 3.8rem); margin-bottom: 1rem;">
+          <span class="title-row">SUMMIT BROADCAST</span>
+          <span class="title-row title-gradient">PRESS CHAMBERS</span>
+        </h1>
+        <p class="hero-desc" style="margin-bottom: 0;">
+          Access the real-time press chambers of the National Leadership Summit. Stream keynote addresses, download press releases, and participate in panel discussions from anywhere.
+        </p>
+      </div>
+    </section>
+    <!-- Custom Media Player / Cinema Chamber Section -->
+    <section class="cinema-section" id="broadcast">
+      <div class="cinema-grid">
+        
+        <!-- Interactive Custom Video Player Console -->
+        <div class="player-container cursor-tilt">
+          <div class="video-display" id="videoDisplay">
+            <!-- Dynamic Glowing Visual overlay -->
+            <div class="video-overlay-active" id="videoOverlay">
+              <i class="fa-solid fa-play video-overlay-play-btn cursor-magnet"></i>
+              <span>INITIATE CHRONICLE BUFFER</span>
+            </div>
+            
+            <div class="video-stream-signals">
+              <span class="stream-badge-live"><span class="live-blink-dot"></span> LIVE TRANSMISSION</span>
+              <span class="stream-badge-fps"><i class="fa-solid fa-gauge"></i> 1080P // 60 FPS</span>
+            </div>
+            <!-- Animated Waveform Spectrum container (driven by app.js when playing) -->
+            <div class="audio-spectrum-container" id="audioSpectrum">
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+              <div class="spectrum-bar"></div>
+            </div>
+            <!-- Video Holographic backdrop graphics -->
+            <div class="video-holographic-mesh">
+              <i class="fa-solid fa-globe-asia video-backdrop-icon"></i>
+            </div>
+          </div>
+          <!-- Glassmorphic Controllers console -->
+          <div class="player-controls">
+            <!-- Timeline progression -->
+            <div class="controls-timeline" id="controlsTimeline">
+              <div class="timeline-bar" id="timelineBar"></div>
+            </div>
+            <div class="controls-actions">
+              <div class="actions-left">
+                <button class="control-btn cursor-magnet" id="playBtn" aria-label="Play/Pause Stream">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="control-btn cursor-magnet" id="muteBtn" aria-label="Toggle Audio">
+                  <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <!-- Dynamic volume slider -->
+                <div class="volume-slider-container">
+                  <input type="range" min="0" max="100" value="80" class="volume-range cursor-magnet" id="volumeSlider">
+                </div>
+                <span class="time-ticker" id="timeTicker">00:00 / 02:40</span>
+              </div>
+              <div class="actions-right">
+                <span class="bitrate-indicator text-cyan"><i class="fa-solid fa-wifi"></i> Strong connection</span>
+                <button class="control-btn cursor-magnet" id="fullScreenBtn" aria-label="Fullscreen Mode">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Live Conclave Discussion/Chat Sidebar -->
+        <div class="live-chat-container">
+          <div class="live-chat-header">
+            <h3>CONCLAVE FEED</h3>
+            <span class="active-viewers-count"><i class="fa-solid fa-eye text-cyan"></i> <span id="viewersCount">1,482</span> watching</span>
+          </div>
+          <div class="live-chat-messages" id="liveChatMessages">
+            <div class="chat-item">
+              <span class="user-name text-cyan">Zaheer_Samnani</span>
+              <span class="user-text">Summit audio signals look perfect! Excited for Dr. Vivek's keynote on Nation Building.</span>
+            </div>
+            <div class="chat-item">
+              <span class="user-name text-purple">Arjun_TechLabs</span>
+              <span class="user-text">The deep-tech panel slides are revolutionary. Love the scaling analysis.</span>
+            </div>
+            <div class="chat-item">
+              <span class="user-name text-yellow">Sarah_ESG</span>
+              <span class="user-text">ESG parameters are highly critical for subsequent rounds of institutional funding.</span>
+            </div>
+          </div>
+          <div class="live-chat-input-bar">
+            <input type="text" placeholder="Synthesize feedback..." class="chat-input" id="sidebarChatInput">
+            <button class="chat-send-btn cursor-magnet" id="sidebarChatSend" style="width: 32px; height: 32px;">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Summit Video Archives Room -->
+    <section class="archives-section" id="archives">
+      <div class="section-header">
+        <h2 class="section-title">SUMMIT ARCHIVES ROOM</h2>
+        <p class="section-subtitle">Delve back into previous panels, leadership workshops, and awards ceremonies.</p>
+      </div>
+      <div class="summit-grid">
+        <!-- Card 1 -->
+        <div class="detail-card cursor-tilt">
+          <div class="card-glow-bg text-cyan-glow"></div>
+          <div class="card-media-bg">
+            <i class="fa-solid fa-circle-play card-watermark"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-index">2026 EDITION</span>
+            <h3>Global AI Governance Summit</h3>
+            <p>Highlights of bilateral dialogues between corporate technology frameworks, sovereign security ministries, and consumer advocacy protocols.</p>
+            <a href="#" class="card-link cursor-magnet watch-archive-link" data-src="ai">Load Stream <i class="fa-solid fa-play" style="font-size: 0.7rem; margin-left: 0.2rem;"></i></a>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="detail-card cursor-tilt">
+          <div class="card-glow-bg text-purple-glow"></div>
+          <div class="card-media-bg">
+            <i class="fa-solid fa-circle-play card-watermark"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-index">2026 EDITION</span>
+            <h3>ESG & Sovereign Trust Conclave</h3>
+            <p>Discussions regarding corporate frameworks aligning operations with net-zero parameters and sustainable investment parameters.</p>
+            <a href="#" class="card-link cursor-magnet watch-archive-link" data-src="esg">Load Stream <i class="fa-solid fa-play" style="font-size: 0.7rem; margin-left: 0.2rem;"></i></a>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="detail-card cursor-tilt">
+          <div class="card-glow-bg text-yellow-glow"></div>
+          <div class="card-media-bg">
+            <i class="fa-solid fa-circle-play card-watermark"></i>
+          </div>
+          <div class="card-content">
+            <span class="card-index">2025 EDITION</span>
+            <h3>Nation Building Conclave & Awards</h3>
+            <p>Complete historical footage of the 2025 awards gala honoring top scale founders and sovereign leadership representatives.</p>
+            <a href="#" class="card-link cursor-magnet watch-archive-link" data-src="nation">Load Stream <i class="fa-solid fa-play" style="font-size: 0.7rem; margin-left: 0.2rem;"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Pressroom Terminal -->
+    <section class="press-section" id="pressroom">
+      <div class="section-header">
+        <h2 class="section-title">BROADCAST PRESS CHAMBERS</h2>
+        <p class="section-subtitle">Official media materials, credentials registration, and press directories.</p>
+      </div>
+      <div class="metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+        
+        <div class="award-sphere cursor-tilt">
+          <div class="sphere-border"></div>
+          <div class="award-icon"><i class="fa-solid fa-file-zipper text-cyan"></i></div>
+          <h4>Official Media Kit</h4>
+          <p>Download press vectors, logos, high-res keynote pictures, and executive profiles.</p>
+          <a href="#" onclick="event.preventDefault(); alert('Media asset archive (.zip) buffer initialized for download!');" class="btn btn-outline cursor-magnet" style="margin-top: 1.5rem; font-size: 0.8rem; padding: 0.6rem 1.2rem;">
+            <span>Download ZIP (42MB)</span>
+          </a>
+        </div>
+        <div class="award-sphere cursor-tilt">
+          <div class="sphere-border"></div>
+          <div class="award-icon"><i class="fa-solid fa-id-card text-purple"></i></div>
+          <h4>Press Accreditation</h4>
+          <p>Register as an active member of press networks to acquire dedicated satellite chambers.</p>
+          <a href="#register" class="btn btn-outline cursor-magnet" style="margin-top: 1.5rem; font-size: 0.8rem; padding: 0.6rem 1.2rem;">
+            <span>Apply Credentials</span>
+          </a>
+        </div>
+        <div class="award-sphere cursor-tilt">
+          <div class="sphere-border"></div>
+          <div class="award-icon"><i class="fa-solid fa-bell text-yellow"></i></div>
+          <h4>Signal Broadcast List</h4>
+          <p>Register your corporate media system to receive real-time conclave feeds directly.</p>
+          <form style="margin-top: 1.2rem; display: flex; gap: 0.5rem;" onsubmit="event.preventDefault(); alert('Press contact added to the signal channel.');">
+            <input type="email" placeholder="Press email" required class="form-input" style="padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.8rem;">
+            <button type="submit" class="btn btn-primary cursor-magnet" style="padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.8rem;">Sub</button>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>TIMES ASPIRE</h4>
+          <p>Global platform celebrating trailblazers of enterprise, leadership, and positive societal development.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="index.html" class="cursor-magnet">Home Matrix</a></li>
+            <li><a href="media.html" class="cursor-magnet">Media Chamber</a></li>
+            <li><a href="index.html#summit" class="cursor-magnet">Summit Details</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h5>Broadcast Chambers</h5>
+          <div class="social-icons">
+            <a href="#" class="social-icon cursor-magnet"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon cursor-magnet"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon cursor-magnet"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Times Aspire Unicom Network Private Limited. Built with Premium 3D Kinetic Frontend Tech.</p>
+      </div>
+    </footer>
+  </div>
+  <!-- A.S.P.I.R.E. Chatbot Core -->
+  <div class="chatbot-wrapper">
+    <!-- Orbital Media Signal Ring around Chatbot Trigger -->
+    <div class="chatbot-orbital-ring">
+      <div class="orb-icon orb-icon-1"><i class="fa-solid fa-microphone"></i></div>
+      <div class="orb-icon orb-icon-2"><i class="fa-solid fa-tower-broadcast"></i></div>
+      <div class="orb-icon orb-icon-3"><i class="fa-solid fa-podcast"></i></div>
+      <div class="orb-icon orb-icon-4"><i class="fa-solid fa-headphones"></i></div>
+    </div>
+    
+    <!-- Media Broadcasting themed Chatbot Trigger -->
+    <button class="chatbot-trigger cursor-magnet" id="chatbotTrigger" aria-label="Open A.S.P.I.R.E. media intelligence assistant">
+      <div class="trigger-glow"></div>
+      <i class="fa-solid fa-video trigger-icon" style="text-shadow: 0 0 10px rgba(0, 242, 254, 0.4);"></i>
+      <i class="fa-solid fa-xmark trigger-close-icon"></i>
+    </button>
+    <!-- Chat Console Glass Container -->
+    <div class="chat-console" id="chatConsole">
+      <div class="chat-header">
+        <div class="header-avatar">
+          <div class="avatar-core"></div>
+          <span class="online-indicator"></span>
+        </div>
+        <div class="header-meta">
+          <h4>A.S.P.I.R.E.</h4>
+          <p>Broadcast & Press Intelligence</p>
+        </div>
+      </div>
+      
+      <div class="chat-body" id="chatBody">
+        <div class="chat-message bot-message">
+          <p>Greetings, Visionary. I am **A.S.P.I.R.E.** (Autonomous Summit & Press Intelligence Representative). How may I guide you through the Matrix today?</p>
+        </div>
+      </div>
+      <div class="chat-options" id="chatOptions">
+        <button class="chat-opt-btn cursor-magnet" data-flow="register">🎟️ Secure a Summit Pass</button>
+        <button class="chat-opt-btn cursor-magnet" data-flow="nominate">🏆 Submit Award Nomination</button>
+        <button class="chat-opt-btn cursor-magnet" data-flow="speakers">🎙️ View Keynote Speakers</button>
+      </div>
+      <div class="chat-footer">
+        <input type="text" placeholder="Synthesize query..." id="chatInput" class="chat-input" autocomplete="off">
+        <button id="chatSendBtn" class="chat-send-btn cursor-magnet">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Modern JS Script logic -->
+  <script src="app.js"></script>
+</body>
+</html>
