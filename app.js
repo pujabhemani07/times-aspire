@@ -164,6 +164,41 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---------------------------------------------------------
   const cursorOuter = document.getElementById('customCursor');
   const cursorInner = document.getElementById('customCursorDot');
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Native touch interaction is more accurate and accessible on phones/tablets.
+  if (hasFinePointer && cursorOuter && cursorInner) {
+    let cursorX = 0, cursorY = 0;
+    let targetX = 0, targetY = 0;
+
+    window.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      cursorInner.style.left = `${targetX}px`;
+      cursorInner.style.top = `${targetY}px`;
+    }, { passive: true });
+
+    function renderCursorLerp() {
+      cursorX += (targetX - cursorX) * 0.15;
+      cursorY += (targetY - cursorY) * 0.15;
+      cursorOuter.style.left = `${cursorX}px`;
+      cursorOuter.style.top = `${cursorY}px`;
+      requestAnimationFrame(renderCursorLerp);
+    }
+    renderCursorLerp();
+
+    const interactiveElements = document.querySelectorAll('a, button, .cursor-magnet');
+    interactiveElements.forEach(el => {
+      el.addEventListener('mouseenter', () => cursorOuter.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => cursorOuter.classList.remove('cursor-hover'));
+    });
+  } else {
+    if (cursorOuter) cursorOuter.style.display = 'none';
+    if (cursorInner) cursorInner.style.display = 'none';
+  }
+  // ---------------------------------------------------------
+  const cursorOuter = document.getElementById('customCursor');
+  const cursorInner = document.getElementById('customCursorDot');
   
   let cursorX = 0, cursorY = 0; // True cursor positions
   let targetX = 0, targetY = 0; // Targets
