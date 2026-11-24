@@ -7,13 +7,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. HIGH-PERFORMANCE INTERACTIVE 3D STARFIELD CANVAS
   // ---------------------------------------------------------
   const canvas = document.getElementById('starfieldCanvas');
-  const ctx = canvas.getContext('2d');
-  
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  if (!canvas || !ctx) return;
+
   let width = canvas.width = window.innerWidth;
   let height = canvas.height = window.innerHeight;
-  
-  // Particle Node Structuring
-  const particleCount = Math.min(100, Math.floor((width * height) / 13000));
+  const isTouchDevice = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Keep the animated backdrop lightweight on phones and respect reduced motion.
+  const particleCount = prefersReducedMotion ? 0 : Math.min(isTouchDevice ? 38 : 100, Math.floor((width * height) / (isTouchDevice ? 26000 : 13000)));
   const particles = [];
   
   // Mouse coordinates mapped with defaults
@@ -139,16 +142,20 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     drawLinks();
-    requestAnimationFrame(animate);
+    if (!prefersReducedMotion) requestAnimationFrame(animate);
   }
   
-  animate();
+  if (!prefersReducedMotion) animate();
   
   // Track system events
+  let resizeTimer;
   window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-  });
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }, 120);
+  }, { passive: true });
   
   window.addEventListener('mousemove', (e) => {
     mouse.tx = e.clientX;
@@ -197,79 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cursorInner) cursorInner.style.display = 'none';
   }
   // ---------------------------------------------------------
-  const cursorOuter = document.getElementById('customCursor');
-  const cursorInner = document.getElementById('customCursorDot');
-  
-  let cursorX = 0, cursorY = 0; // True cursor positions
-  let targetX = 0, targetY = 0; // Targets
-  
-  // Lerp tracking for springy lag effect
-  window.addEventListener('mousemove', (e) => {
-    targetX = e.clientX;
-    targetY = e.clientY;
-    
-    // Instant dot movement
-    cursorInner.style.left = `${targetX}px`;
-    cursorInner.style.top = `${targetY}px`;
-  });
-  
-  function renderCursorLerp() {
-    // Lerp formulation: Position += (Target - Position) * speed
-    cursorX += (targetX - cursorX) * 0.15;
-    cursorY += (targetY - cursorY) * 0.15;
-    
-    cursorOuter.style.left = `${cursorX}px`;
-    cursorOuter.style.top = `${cursorY}px`;
-    
-    requestAnimationFrame(renderCursorLerp);
-  }
-  
-  renderCursorLerp();
-  
-  // Interactive hovering events
-  const interactiveElements = document.querySelectorAll('a, button, .chat-opt-btn, input, select');
-  
-  interactiveElements.forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursorOuter.classList.add('cursor-hovered');
-      
-      if (el.tagName === 'INPUT' || el.tagName === 'SELECT') {
-        cursorOuter.classList.add('cursor-text-focus');
-      }
-    });
-    
-    el.addEventListener('mouseleave', () => {
-      cursorOuter.classList.remove('cursor-hovered');
-      cursorOuter.classList.remove('cursor-text-focus');
-      cursorOuter.classList.remove('cursor-magnetic-focus');
-      cursorOuter.style.transform = 'translate(-50%, -50%)';
-    });
-  });
-  
-  // Magnetic Snapping Effect for designated elements
-  const magneticItems = document.querySelectorAll('.cursor-magnet');
-  
-  magneticItems.forEach(item => {
-    item.addEventListener('mousemove', (e) => {
-      const rect = item.getBoundingClientRect();
-      const itemCenterX = rect.left + rect.width / 2;
-      const itemCenterY = rect.top + rect.height / 2;
-      
-      // Pull target coordinate towards center of the item (snapping)
-      targetX = itemCenterX + (e.clientX - itemCenterX) * 0.35;
-      targetY = itemCenterY + (e.clientY - itemCenterY) * 0.35;
-      
-      // Give the item element itself a physical magnetic translation
-      item.style.transform = `translate(${(e.clientX - itemCenterX) * 0.2}px, ${(e.clientY - itemCenterY) * 0.2}px)`;
-      
-      cursorOuter.classList.add('cursor-magnetic-focus');
-    });
-    
-    item.addEventListener('mouseleave', () => {
-      item.style.transform = '';
-      cursorOuter.classList.remove('cursor-magnetic-focus');
-    });
-  });
   // ---------------------------------------------------------
   // 3. PHYSICAL 3D MOUSE CARD TILTS
   // ---------------------------------------------------------
